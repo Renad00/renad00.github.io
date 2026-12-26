@@ -1,15 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Ranad Waleed Mohamed, Computer Engineering graduate interested in software development, artificial intelligence and machine learning.">
-  <meta property="og:title" content="Ranad Waleed Mohamed | Portfolio">
-  <meta property="og:description" content="Computer Engineering, Software Development and AI. Explore my projects and technical journey.">
+  <meta name="description" content="Portfolio of a Computer Engineering graduate interested in software development, artificial intelligence and machine learning.">
+  <meta property="og:title" content="Renad Waleed | Computer Engineer">
+  <meta property="og:description" content="Selected software, AI and machine learning projects.">
   <meta property="og:type" content="website">
 
-  <title>Ranad Waleed Mohamed | Portfolio</title>
+  <title>Renad Waleed | Computer Engineer</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,49 +16,47 @@
 
   <style>
     :root {
-      --background: #F8F6F2;
-      --surface: #FFFFFF;
-      --surface-soft: #EEE8E1;
-      --text: #302A28;
-      --muted: #746B66;
-      --accent: #A77E7C;
-      --accent-soft: #EADBD9;
-      --border: #E5DDD5;
-      --dark-brown: #493B35;
-      --shadow: 0 12px 35px rgba(73, 59, 53, 0.06);
+      --bg: #f8f5f0;
+      --surface: #fffdfa;
+      --surface-soft: #f0eae2;
+      --text: #382d2a;
+      --muted: #796d68;
+      --accent: #a66f78;
+      --accent-soft: #ead9d9;
+      --line: #e6ddd4;
+      --shadow: 0 16px 42px rgba(67, 48, 43, .07);
+      --nav-bg: rgba(248, 245, 240, .88);
     }
 
     [data-theme="dark"] {
-      --background: #211F1E;
-      --surface: #2C2927;
-      --surface-soft: #38322F;
-      --text: #F4EFEB;
-      --muted: #BDB1A9;
-      --accent: #D2A9A6;
-      --accent-soft: #493B39;
-      --border: #48403C;
-      --dark-brown: #EADBD9;
-      --shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+      --bg: #211d1c;
+      --surface: #2c2624;
+      --surface-soft: #39302d;
+      --text: #f4ece6;
+      --muted: #c0b2a9;
+      --accent: #d49aa2;
+      --accent-soft: #49363a;
+      --line: #493e39;
+      --shadow: 0 16px 42px rgba(0, 0, 0, .18);
+      --nav-bg: rgba(33, 29, 28, .9);
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 90px;
+      scroll-padding-top: 92px;
     }
 
     body {
-      background: var(--background);
+      margin: 0;
+      background: var(--bg);
       color: var(--text);
       font-family: "DM Sans", sans-serif;
-      font-size: 16px;
       line-height: 1.7;
-      transition: background 0.25s, color 0.25s;
+      transition: background .25s ease, color .25s ease;
     }
 
     a {
@@ -71,27 +68,23 @@
       font: inherit;
     }
 
-    button:focus-visible,
-    a:focus-visible,
-    summary:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 4px;
-    }
-
     .container {
-      width: min(1080px, calc(100% - 44px));
-      margin: auto;
+      width: min(1100px, calc(100% - 44px));
+      margin: 0 auto;
     }
 
-    .navbar {
+    /* Navigation */
+
+    .site-header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: var(--background);
-      border-bottom: 1px solid var(--border);
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--line);
     }
 
-    .nav-inner {
+    .nav {
       min-height: 76px;
       display: flex;
       align-items: center;
@@ -101,415 +94,356 @@
 
     .brand {
       font-family: "Playfair Display", serif;
-      font-size: 27px;
-      font-weight: 600;
-      color: var(--dark-brown);
-      letter-spacing: -1px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: .02em;
     }
 
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 27px;
+    .brand span {
+      color: var(--accent);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
       gap: 25px;
-      list-style: none;
     }
 
     .nav-links a {
-      font-size: 13px;
       color: var(--muted);
-      transition: color 0.2s;
+      font-size: .88rem;
+      transition: color .2s;
     }
 
-    .nav-links a:hover {
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
       color: var(--accent);
     }
 
-    .theme-toggle,
-    .menu-toggle {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 50px;
-      padding: 9px 13px;
-      cursor: pointer;
-      font-size: 13px;
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .menu-toggle {
-      display: none;
+    .icon-button,
+    .menu-button {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--text);
+      background: var(--surface);
+      cursor: pointer;
     }
+
+    .menu-button {
+      display: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+    }
+
+    /* Hero */
 
     .hero {
-      min-height: 590px;
+      min-height: 620px;
       display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
       align-items: center;
-      gap: 55px;
-      padding-top: 75px;
-      padding-bottom: 85px;
+      padding: 100px 0 110px;
+    }
+
+    .hero-content {
+      max-width: 790px;
     }
 
     .eyebrow {
       color: var(--accent);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2.5px;
+      font-size: .78rem;
       text-transform: uppercase;
-      margin-bottom: 20px;
+      letter-spacing: .19em;
+      font-weight: 700;
     }
 
-    .hero h1 {
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1, h2, .project-title {
       font-family: "Playfair Display", serif;
-      font-size: clamp(42px, 6vw, 67px);
-      line-height: 1.13;
-      letter-spacing: -1.8px;
-      font-weight: 600;
-      max-width: 650px;
     }
 
-    .hero h1 span {
+    h1 {
+      font-size: clamp(3rem, 7vw, 5.7rem);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+      margin: 18px 0;
+    }
+
+    h1 span {
       color: var(--accent);
     }
 
     .hero-role {
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
       color: var(--muted);
-      font-size: 16px;
-      margin-top: 22px;
+      margin-bottom: 16px;
     }
 
-    .hero-welcome {
+    .hero-copy {
+      max-width: 620px;
       color: var(--muted);
-      max-width: 490px;
-      margin-top: 15px;
-      font-size: 15px;
+      font-size: 1.02rem;
     }
 
-    .primary-link {
+    .button {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      margin-top: 32px;
-      padding: 13px 21px;
-      background: var(--dark-brown);
-      color: var(--background);
-      border-radius: 4px;
-      font-size: 13px;
+      justify-content: center;
+      margin-top: 22px;
+      padding: 12px 23px;
+      border-radius: 999px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: .9rem;
       font-weight: 600;
-      transition: transform 0.2s, opacity 0.2s;
+      transition: transform .2s, opacity .2s;
     }
 
-    .primary-link:hover {
-      transform: translateY(-3px);
-      opacity: 0.9;
+    .button:hover {
+      transform: translateY(-2px);
+      opacity: .9;
     }
 
-    .hero-art {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
+    /* General Sections */
 
-    .connection-art {
-      width: min(100%, 310px);
-      aspect-ratio: 1;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .connection-art::before,
-    .connection-art::after {
-      content: "";
-      position: absolute;
-      border: 1px solid var(--accent);
-      border-radius: 50%;
-      opacity: 0.55;
-    }
-
-    .connection-art::before {
-      width: 76%;
-      height: 76%;
-    }
-
-    .connection-art::after {
-      width: 55%;
-      height: 55%;
-      border-color: var(--border);
-    }
-
-    .art-center {
-      width: 105px;
-      height: 105px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--dark-brown);
-      font-family: "Playfair Display", serif;
-      font-size: 28px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .art-dot {
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: var(--accent);
-      position: absolute;
-    }
-
-    .dot-one { top: 17%; left: 48%; }
-    .dot-two { right: 9%; top: 49%; }
-    .dot-three { bottom: 13%; left: 29%; }
-    .dot-four { left: 11%; top: 35%; }
-
-    .art-label {
-      position: absolute;
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .label-one { top: 2%; right: 12%; }
-    .label-two { bottom: 4%; right: 5%; }
-    .label-three { bottom: 24%; left: 0; }
-
-    section {
-      padding: 90px 0;
-      border-top: 1px solid var(--border);
+    .section {
+      padding: 88px 0;
+      border-top: 1px solid var(--line);
     }
 
     .section-heading {
-      margin-bottom: 38px;
-    }
-
-    .section-label {
-      color: var(--accent);
-      font-size: 11px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 34px;
     }
 
     .section-heading h2 {
-      font-family: "Playfair Display", serif;
-      font-size: clamp(30px, 4vw, 42px);
-      font-weight: 600;
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 8px 0 10px;
       line-height: 1.2;
     }
 
-    .section-intro {
-      max-width: 650px;
+    .section-heading p {
       color: var(--muted);
-      margin-top: 13px;
-      font-size: 15px;
+      max-width: 650px;
+      margin-bottom: 0;
     }
 
-    .about-content {
+    /* About */
+
+    .about-grid {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 65px;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 70px;
       align-items: start;
     }
 
-    .about-text p {
+    .about-copy {
       color: var(--muted);
-      margin-bottom: 17px;
+      max-width: 680px;
     }
 
     .about-note {
+      padding: 25px 27px;
       border-left: 2px solid var(--accent);
-      padding: 22px 24px;
       background: var(--surface-soft);
-      color: var(--dark-brown);
+      border-radius: 0 14px 14px 0;
+    }
+
+    .about-note p {
+      margin: 0;
       font-family: "Playfair Display", serif;
-      font-size: 20px;
+      font-size: 1.25rem;
       line-height: 1.5;
     }
 
-    .skills-layout {
+    /* Skills */
+
+    .skills-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 18px;
     }
 
     .skill-group {
-      padding: 25px;
-      border: 1px solid var(--border);
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
       background: var(--surface);
-      border-radius: 5px;
     }
 
     .skill-group h3 {
-      font-size: 16px;
-      margin-bottom: 16px;
-      color: var(--dark-brown);
+      font-size: .95rem;
+      margin-bottom: 14px;
     }
 
-    .skill-tags {
+    .tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 9px;
+      gap: 8px;
     }
 
-    .skill-tags span {
+    .tag {
       background: var(--surface-soft);
       color: var(--muted);
-      padding: 7px 11px;
-      border-radius: 3px;
-      font-size: 12px;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: .78rem;
     }
 
-    .featured-projects {
+    /* Featured Projects */
+
+    .project-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+      gap: 22px;
     }
 
     .project-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 28px;
-      border-radius: 5px;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .project-card:hover {
-      transform: translateY(-4px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
       box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
     }
 
-    .project-category {
-      color: var(--accent);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      margin-bottom: 13px;
+    .project-visual {
+      min-height: 150px;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: linear-gradient(
+        135deg,
+        var(--surface-soft),
+        var(--accent-soft)
+      );
+      color: var(--text);
+      text-align: center;
     }
 
-    .project-card h3 {
+    .project-visual span {
       font-family: "Playfair Display", serif;
-      font-size: 23px;
-      line-height: 1.3;
+      font-size: 1.5rem;
+      opacity: .85;
+    }
+
+    .project-body {
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-type {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      font-size: .7rem;
+      font-weight: 700;
+    }
+
+    .project-title {
+      font-size: 1.45rem;
+      line-height: 1.25;
+      margin: 8px 0 12px;
+    }
+
+    .project-description {
+      color: var(--muted);
+      font-size: .91rem;
+      margin-bottom: 16px;
+    }
+
+    .project-body h4 {
+      font-size: .8rem;
+      margin: 4px 0 8px;
+    }
+
+    .feature-list {
+      color: var(--muted);
+      font-size: .84rem;
+      padding-left: 18px;
+      margin: 0 0 18px;
+    }
+
+    .feature-list li {
+      margin: 4px 0;
+    }
+
+    .project-footer {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .project-footer .tags {
+      margin-top: 10px;
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 14px;
+      color: var(--accent);
+      font-size: .85rem;
+      font-weight: 700;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Other Projects */
+
+    .other-projects {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .other-project {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 21px 23px;
+    }
+
+    .other-project h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.18rem;
+      margin-bottom: 7px;
+    }
+
+    .other-project p {
+      color: var(--muted);
+      font-size: .86rem;
       margin-bottom: 12px;
     }
 
-    .project-card > p {
-      color: var(--muted);
-      font-size: 14px;
+    .other-project .tags {
+      gap: 6px;
     }
 
-    .tech-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 20px;
-    }
-
-    .tech-list span {
-      font-size: 11px;
-      color: var(--dark-brown);
-      background: var(--accent-soft);
-      padding: 5px 9px;
-      border-radius: 3px;
-    }
-
-    details {
-      margin-top: 20px;
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-    }
-
-    summary {
-      cursor: pointer;
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 600;
-      list-style: none;
-    }
-
-    summary::-webkit-details-marker {
-      display: none;
-    }
-
-    summary::after {
-      content: "+";
-      float: right;
-      font-size: 17px;
-    }
-
-    details[open] summary::after {
-      content: "−";
-    }
-
-    .details-content {
-      color: var(--muted);
-      font-size: 13px;
-      padding-top: 14px;
-    }
-
-    .details-content p {
-      margin-bottom: 10px;
-    }
-
-    .details-content ul {
-      padding-left: 19px;
-      margin-top: 8px;
-    }
-
-    .other-projects {
-      margin-top: 55px;
-    }
-
-    .other-projects h3 {
-      font-family: "Playfair Display", serif;
-      font-size: 25px;
-      margin-bottom: 22px;
-    }
-
-    .project-list {
-      border-top: 1px solid var(--border);
-    }
-
-    .project-row {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 25px;
-      padding: 21px 5px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .project-row h4 {
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    .project-row p {
-      font-size: 13px;
-      color: var(--muted);
-    }
+    /* Education */
 
     .timeline {
-      border-left: 1px solid var(--border);
+      border-left: 1px solid var(--line);
       margin-left: 7px;
       padding-left: 28px;
     }
 
     .timeline-item {
       position: relative;
-      padding-bottom: 32px;
+      padding-bottom: 28px;
     }
 
     .timeline-item:last-child {
@@ -519,130 +453,139 @@
     .timeline-item::before {
       content: "";
       position: absolute;
-      left: -34px;
-      top: 7px;
-      width: 10px;
-      height: 10px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       background: var(--accent);
-      border: 3px solid var(--background);
-      outline: 1px solid var(--accent);
-    }
-
-    .timeline-date {
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
+      left: -34px;
+      top: 8px;
     }
 
     .timeline-item h3 {
-      font-size: 17px;
-      margin: 5px 0;
+      font-size: 1.02rem;
+      margin-bottom: 4px;
+    }
+
+    .timeline-item .meta {
+      color: var(--accent);
+      font-size: .83rem;
+      margin-bottom: 6px;
     }
 
     .timeline-item p {
       color: var(--muted);
-      font-size: 14px;
+      font-size: .9rem;
+      margin-bottom: 0;
     }
 
-    .timeline-item .subtext {
-      font-size: 12px;
-      margin-top: 5px;
+    /* Training */
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
     }
 
-    .academic-note {
-      margin-top: 35px;
-      padding: 23px 25px;
+    .cert {
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+    }
+
+    .cert h3 {
+      font-size: .92rem;
+      margin-bottom: 5px;
+    }
+
+    .cert p {
+      color: var(--muted);
+      font-size: .82rem;
+      margin: 0;
+    }
+
+    /* Contact */
+
+    .contact-panel {
+      padding: 42px;
       background: var(--surface-soft);
-      border-radius: 4px;
+      border-radius: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
     }
 
-    .academic-note h3 {
-      font-family: "Playfair Display", serif;
-      font-size: 21px;
-      margin-bottom: 10px;
+    .contact-panel h2 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      margin: 7px 0;
     }
 
-    .academic-note p {
+    .contact-panel p {
       color: var(--muted);
-      font-size: 14px;
+      margin: 0;
     }
 
-    .academic-note ul {
-      margin: 12px 0 0 19px;
+    .contact-email {
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Footer */
+
+    footer {
+      padding: 25px 0;
+      border-top: 1px solid var(--line);
       color: var(--muted);
-      font-size: 13px;
-    }
-
-    .contact-section {
-      text-align: center;
-      padding: 100px 0;
-    }
-
-    .contact-section .section-heading {
-      margin-bottom: 15px;
-    }
-
-    .contact-section > p {
-      color: var(--muted);
-      max-width: 500px;
-      margin: auto;
-      font-size: 14px;
-    }
-
-    .footer {
-      border-top: 1px solid var(--border);
-      padding: 24px 0;
-      color: var(--muted);
-      font-size: 12px;
+      font-size: .8rem;
     }
 
     .footer-inner {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 15px;
+      gap: 20px;
     }
 
-    @media (max-width: 800px) {
-      .hero {
-        grid-template-columns: 1fr;
-        min-height: auto;
-        padding-top: 80px;
-        gap: 40px;
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    /* Tablet */
+
+    @media (max-width: 850px) {
+      .nav-links {
+        gap: 14px;
       }
 
-      .hero-art {
-        justify-content: flex-start;
+      .nav-links a {
+        font-size: .8rem;
       }
 
-      .connection-art {
-        width: 230px;
+      .about-grid {
+        gap: 35px;
       }
 
-      .about-content {
-        grid-template-columns: 1fr;
-        gap: 30px;
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    @media (max-width: 650px) {
+    /* Mobile */
+
+    @media (max-width: 680px) {
       .container {
-        width: min(100% - 34px, 1080px);
+        width: min(100% - 34px, 560px);
       }
 
-      .nav-inner {
+      .nav {
         min-height: 68px;
       }
 
-      .nav-right {
-        gap: 10px;
-      }
-
-      .menu-toggle {
-        display: block;
+      .menu-button {
+        display: inline-grid;
+        place-items: center;
       }
 
       .nav-links {
@@ -651,12 +594,11 @@
         top: 68px;
         left: 0;
         right: 0;
-        background: var(--background);
-        border-bottom: 1px solid var(--border);
-        padding: 20px 25px;
+        padding: 18px 24px 22px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
         flex-direction: column;
         align-items: flex-start;
-        gap: 17px;
       }
 
       .nav-links.open {
@@ -664,31 +606,35 @@
       }
 
       .hero {
-        padding-top: 65px;
-        padding-bottom: 65px;
+        min-height: 560px;
+        padding: 82px 0;
       }
 
-      section {
+      .section {
         padding: 68px 0;
       }
 
-      .skills-layout,
-      .featured-projects {
+      .about-grid,
+      .project-grid,
+      .other-projects,
+      .cert-grid,
+      .skills-grid {
         grid-template-columns: 1fr;
       }
 
-      .project-row {
-        grid-template-columns: 1fr;
-        gap: 7px;
+      .about-grid {
+        gap: 25px;
+      }
+
+      .contact-panel {
+        padding: 29px 24px;
+        align-items: flex-start;
+        flex-direction: column;
       }
 
       .footer-inner {
         flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .contact-section {
-        padding: 75px 0;
+        gap: 5px;
       }
     }
 
@@ -697,414 +643,618 @@
       *::before,
       *::after {
         scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
       }
     }
   </style>
 </head>
 
 <body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a class="brand" href="#home">Ranad.</a>
 
-      <div class="nav-right">
-        <nav aria-label="Main navigation">
-          <ul class="nav-links" id="navLinks">
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#training">Training</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </nav>
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav">
 
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme">Dark</button>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">Menu</button>
+      <a class="brand" href="#home" aria-label="Renad Waleed home">
+        R<span>.</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#training">Training</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-button" id="themeToggle" type="button"
+          aria-label="Switch color theme" title="Switch color theme">
+          ☾
+        </button>
+
+        <button class="menu-button" id="menuToggle" type="button"
+          aria-label="Open navigation" aria-expanded="false">
+          ☰
+        </button>
       </div>
+
     </div>
   </header>
 
   <main>
-    <section class="container hero" id="home">
-      <div>
-        <p class="eyebrow">Computer Engineering · Software · AI</p>
-        <h1>Ranad Waleed <span>Mohamed</span></h1>
-        <p class="hero-role">Computer Engineer | Software Developer | AI & Machine Learning Enthusiast</p>
-        <p class="hero-welcome">
-          Welcome to my portfolio! I'm glad you're here. Explore my projects,
-          technical interests, and the work I've been building throughout my learning journey.
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container hero-content">
+
+        <div class="eyebrow">
+          Computer Engineering · Software · AI
+        </div>
+
+        <h1>Renad <span>Waleed</span></h1>
+
+        <p class="hero-role">
+          Computer Engineer interested in Software Development and AI.
         </p>
-        <a class="primary-link" href="#projects">Explore My Work <span aria-hidden="true">↗</span></a>
-      </div>
 
-      <div class="hero-art" aria-hidden="true">
-        <div class="connection-art">
-          <div class="art-center">R.</div>
-          <span class="art-dot dot-one"></span>
-          <span class="art-dot dot-two"></span>
-          <span class="art-dot dot-three"></span>
-          <span class="art-dot dot-four"></span>
-          <span class="art-label label-one">Software</span>
-          <span class="art-label label-two">Artificial Intelligence</span>
-          <span class="art-label label-three">Engineering</span>
+        <p class="hero-copy">
+          Welcome to my portfolio. Explore selected projects that reflect
+          my experience with programming, software applications, and
+          practical AI and machine learning concepts.
+        </p>
+
+        <a class="button" href="#projects">Explore my work</a>
+
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">A little about me</div>
+          <h2>About</h2>
+        </div>
+
+        <div class="about-grid">
+
+          <div class="about-copy">
+            <p>
+              Renad is a Computer Engineering graduate from the
+              University of Bahrain, with a foundation in programming,
+              software development, and problem-solving.
+            </p>
+
+            <p>
+              Her academic and practical work includes building software
+              applications, working with Python and Java, exploring data,
+              and integrating AI features into projects. She is continuing
+              to develop her skills in software engineering, artificial
+              intelligence, and machine learning.
+            </p>
+          </div>
+
+          <aside class="about-note">
+            <p>
+              Building practical solutions through code, curiosity,
+              and continuous learning.
+            </p>
+          </aside>
+
         </div>
       </div>
     </section>
 
-    <section id="about">
+    <!-- Skills -->
+    <section class="section" id="skills">
       <div class="container">
+
         <div class="section-heading">
-          <p class="section-label">01 / About</p>
-          <h2>A little about me</h2>
-        </div>
-
-        <div class="about-content">
-          <div class="about-text">
-            <p>
-              I am a Computer Engineering graduate from the University of Bahrain
-              with a foundation in software development, programming, and problem-solving.
-            </p>
-            <p>
-              Throughout my academic journey, I worked on projects involving web
-              and mobile applications, embedded systems, networking, and artificial
-              intelligence integration.
-            </p>
-            <p>
-              I am currently building my knowledge in Data Science and Machine
-              Learning through hands-on training at General Assembly. My interests
-              include software development, AI, and creating practical technology solutions.
-            </p>
-          </div>
-
-          <div class="about-note">
-            "A personal technology journey connecting Computer Engineering,
-            Software Development, and Artificial Intelligence."
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills">
-      <div class="container">
-        <div class="section-heading">
-          <p class="section-label">02 / Skills</p>
-          <h2>Tools & technologies</h2>
-          <p class="section-intro">
-            Technologies and concepts I have worked with through academic projects,
-            personal work, and training.
+          <div class="eyebrow">Technical toolkit</div>
+          <h2>Skills</h2>
+          <p>
+            Technologies and tools used across academic projects and training.
           </p>
         </div>
 
-        <div class="skills-layout">
+        <div class="skills-grid">
+
           <div class="skill-group">
-            <h3>Programming Languages</h3>
-            <div class="skill-tags">
-              <span>Python</span><span>Java</span><span>JavaScript</span>
-              <span>C</span><span>C++</span><span>HTML</span>
-              <span>CSS</span><span>PHP</span><span>SQL</span>
+            <h3>Programming</h3>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Java</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">C</span>
+              <span class="tag">PHP</span>
             </div>
           </div>
 
           <div class="skill-group">
-            <h3>Software & Development</h3>
-            <div class="skill-tags">
-              <span>React Native</span><span>Firebase</span>
-              <span>Firestore</span><span>Streamlit</span>
-              <span>GitHub</span><span>Arduino</span>
-              <span>Cisco Packet Tracer</span>
+            <h3>Web & Application Development</h3>
+            <div class="tags">
+              <span class="tag">React</span>
+              <span class="tag">React Native</span>
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">Streamlit</span>
             </div>
           </div>
 
           <div class="skill-group">
-            <h3>AI & Machine Learning</h3>
-            <div class="skill-tags">
-              <span>Machine Learning</span><span>AI Integration</span>
-              <span>Computer Vision</span><span>OpenAI API</span>
-              <span>Scikit-learn</span><span>Feature Engineering</span>
-              <span>Data Preprocessing</span>
+            <h3>AI, ML & Data</h3>
+            <div class="tags">
+              <span class="tag">Machine Learning</span>
+              <span class="tag">Scikit-learn</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">NumPy</span>
+              <span class="tag">Power BI</span>
             </div>
           </div>
 
           <div class="skill-group">
-            <h3>Data & Visualization</h3>
-            <div class="skill-tags">
-              <span>Pandas</span><span>NumPy</span>
-              <span>Matplotlib</span><span>Seaborn</span>
-              <span>Power BI</span><span>Tableau</span>
-              <span>Jupyter Notebook</span>
+            <h3>Databases & Cloud</h3>
+            <div class="tags">
+              <span class="tag">Firebase</span>
+              <span class="tag">Cloud Firestore</span>
+              <span class="tag">SQL</span>
             </div>
           </div>
+
+          <div class="skill-group">
+            <h3>Tools & Platforms</h3>
+            <div class="tags">
+              <span class="tag">GitHub</span>
+              <span class="tag">Jupyter Notebook</span>
+              <span class="tag">Kaggle</span>
+              <span class="tag">Matplotlib</span>
+              <span class="tag">Seaborn</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>Core Skills</h3>
+            <div class="tags">
+              <span class="tag">Problem-Solving</span>
+              <span class="tag">Software Development</span>
+              <span class="tag">Data Visualization</span>
+              <span class="tag">AI Integration</span>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
 
-    <section id="projects">
+    <!-- Featured Projects -->
+    <section class="section" id="projects">
       <div class="container">
+
         <div class="section-heading">
-          <p class="section-label">03 / Selected Work</p>
-          <h2>Featured projects</h2>
-          <p class="section-intro">
-            A selection of projects that reflect my experience across software
-            development, AI integration, and machine learning.
+          <div class="eyebrow">Selected work</div>
+          <h2>Featured Projects</h2>
+          <p>
+            A selection of academic and training projects across software
+            development, AI, and machine learning.
           </p>
         </div>
 
-        <div class="featured-projects">
+        <div class="project-grid">
+
+          <!-- Cars Care -->
           <article class="project-card">
-            <p class="project-category">Graduation Project · Mobile Application</p>
-            <h3>Cars Care</h3>
-            <p>
-              An AI-powered automotive mobile application designed to help users
-              understand dashboard warning signs and access automotive assistance.
-            </p>
-            <div class="tech-list">
-              <span>React Native</span><span>JavaScript</span>
-              <span>Firebase</span><span>OpenAI Vision</span>
+
+            <div class="project-visual">
+              <span>Cars Care</span>
             </div>
-            <details>
-              <summary>Read more</summary>
-              <div class="details-content">
-                <p>
-                  The application includes user authentication and Firestore
-                  integration, dashboard warning sign analysis using OpenAI Vision,
-                  an AI chatbot, and location recommendations.
-                </p>
-                <p>
-                  The project brought together mobile development, cloud services,
-                  and AI integration in one application.
-                </p>
+
+            <div class="project-body">
+
+              <div class="project-type">Graduation Project</div>
+
+              <h3 class="project-title">
+                Cars Care – AI-Powered Automotive Mobile Application
+              </h3>
+
+              <p class="project-description">
+                A mobile application designed to help car owners understand
+                vehicle warning signs and access automotive assistance
+                through AI-powered features.
+              </p>
+
+              <h4>Key Features</h4>
+
+              <ul class="feature-list">
+                <li>
+                  AI analysis of dashboard warning-sign photos,
+                  with an explanation of their meaning.
+                </li>
+                <li>
+                  AI chatbot for automotive-related questions.
+                </li>
+                <li>
+                  Location-based recommendations for nearby repair
+                  workshops and fuel stations.
+                </li>
+                <li>
+                  User registration and login, with data stored using Firebase.
+                </li>
+              </ul>
+
+              <div class="project-footer">
+                <h4>Tech Stack</h4>
+
+                <div class="tags">
+                  <span class="tag">React Native</span>
+                  <span class="tag">JavaScript</span>
+                  <span class="tag">Firebase</span>
+                  <span class="tag">Cloud Firestore</span>
+                  <span class="tag">OpenAI Vision</span>
+                </div>
               </div>
-            </details>
+
+            </div>
           </article>
 
+          <!-- Bahrain AI Travel Guide -->
           <article class="project-card">
-            <p class="project-category">Academic Project · Web Application</p>
-            <h3>Bahrain Al Guide</h3>
-            <p>
-              An AI-powered travel planning application focused on helping users
-              explore and plan experiences in Bahrain.
-            </p>
-            <div class="tech-list">
-              <span>React</span><span>JavaScript</span>
-              <span>HTML</span><span>CSS</span><span>AI Integration</span>
+
+            <div class="project-visual">
+              <span>Bahrain AI Travel Guide</span>
             </div>
-            <details>
-              <summary>Read more</summary>
-              <div class="details-content">
-                <p>
-                  This project explored the use of web development and AI
-                  integration to support travel planning and provide users
-                  with a more interactive experience.
-                </p>
+
+            <div class="project-body">
+
+              <div class="project-type">Web Application</div>
+
+              <h3 class="project-title">
+                Bahrain AI Travel Guide
+              </h3>
+
+              <p class="project-description">
+                An AI-powered travel planning web application that creates
+                personalized itineraries for exploring Bahrain based on
+                users’ preferences, budget, interests, and trip duration.
+              </p>
+
+              <h4>Key Features</h4>
+
+              <ul class="feature-list">
+                <li>
+                  Generates itineraries for trips ranging from 1 to 30 days.
+                </li>
+                <li>
+                  Personalizes recommendations using selected areas,
+                  budget, interests, and travel pace.
+                </li>
+                <li>
+                  Uses a database of more than 30 Bahraini landmarks,
+                  restaurants, and hidden gems.
+                </li>
+                <li>
+                  Organizes suggested places into a daily morning-to-evening plan.
+                </li>
+              </ul>
+
+              <div class="project-footer">
+                <h4>Tech Stack</h4>
+
+                <div class="tags">
+                  <span class="tag">React</span>
+                  <span class="tag">JavaScript</span>
+                  <span class="tag">HTML</span>
+                  <span class="tag">CSS</span>
+                  <span class="tag">AI Integration</span>
+                </div>
+
+                <a class="project-link"
+                   href="https://bahrain-ai-travel-guide.web.app/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                  View live project ↗
+                </a>
               </div>
-            </details>
+
+            </div>
           </article>
 
+          <!-- Habit Tracker -->
           <article class="project-card">
-            <p class="project-category">Python · Interactive Application</p>
-            <h3>Habit Tracker</h3>
-            <p>
-              A multi-page application that helps users create habits, track
-              daily completions, monitor progress, and earn rewards.
-            </p>
-            <div class="tech-list">
-              <span>Python</span><span>Streamlit</span>
-              <span>Pandas</span><span>CSV</span>
+
+            <div class="project-visual">
+              <span>Habit Tracker</span>
             </div>
-            <details>
-              <summary>Read more</summary>
-              <div class="details-content">
-                <p>
-                  The application includes Add Habit, Log Habit, My Progress,
-                  Manage Habits, and My Rewards pages. It uses CSV files to
-                  store habits and completion records.
-                </p>
-                <p>
-                  Its reward system includes daily points and additional
-                  points for weekly and monthly streaks.
-                </p>
+
+            <div class="project-body">
+
+              <div class="project-type">General Assembly Project</div>
+
+              <h3 class="project-title">
+                Habit Tracker
+              </h3>
+
+              <p class="project-description">
+                A multi-page application that helps users organize daily
+                habits, track completion, monitor streaks, and stay motivated
+                through a points and rewards system.
+              </p>
+
+              <h4>Key Features</h4>
+
+              <ul class="feature-list">
+                <li>Add, edit, and delete habits.</li>
+                <li>Log daily habit completion and track streaks.</li>
+                <li>Earn points and streak bonuses through the rewards system.</li>
+                <li>View progress through statistics and charts.</li>
+              </ul>
+
+              <div class="project-footer">
+                <h4>Tech Stack</h4>
+
+                <div class="tags">
+                  <span class="tag">Python</span>
+                  <span class="tag">Streamlit</span>
+                  <span class="tag">Pandas</span>
+                  <span class="tag">CSV</span>
+                </div>
               </div>
-            </details>
+
+            </div>
           </article>
 
+          <!-- Real Estate Prediction -->
           <article class="project-card">
-            <p class="project-category">Machine Learning · Kaggle Project</p>
-            <h3>Bahrain Real Estate Rental Price Prediction</h3>
-            <p>
-              A machine learning project focused on predicting rental prices
-              for properties in Bahrain using property-related features.
-            </p>
-            <div class="tech-list">
-              <span>Python</span><span>Pandas</span><span>NumPy</span>
-              <span>Scikit-learn</span><span>Random Forest</span>
+
+            <div class="project-visual">
+              <span>Real Estate · Bahrain</span>
             </div>
-            <details>
-              <summary>Read more</summary>
-              <div class="details-content">
-                <p>
-                  The project involved preparing the dataset, feature engineering,
-                  training regression models, and evaluating model performance
-                  using Mean Absolute Error (MAE).
-                </p>
-                <p>
-                  Models explored included Linear Regression, Ridge Regression,
-                  and Random Forest. The workflow also included a machine learning
-                  pipeline, cross-validation, and hyperparameter tuning with GridSearchCV.
-                </p>
+
+            <div class="project-body">
+
+              <div class="project-type">Machine Learning · Kaggle</div>
+
+              <h3 class="project-title">
+                Bahrain Real Estate Rental Price Prediction
+              </h3>
+
+              <p class="project-description">
+                A machine learning project focused on predicting monthly
+                rental prices for properties in Bahrain using
+                property-related features.
+              </p>
+
+              <h4>Key Features</h4>
+
+              <ul class="feature-list">
+                <li>Prepared and explored the real estate rental dataset.</li>
+                <li>
+                  Built regression models including Linear Regression,
+                  Ridge, and Random Forest.
+                </li>
+                <li>
+                  Used a machine learning pipeline and GridSearchCV
+                  for hyperparameter tuning.
+                </li>
+                <li>
+                  Applied cross-validation to evaluate model performance.
+                </li>
+              </ul>
+
+              <div class="project-footer">
+                <h4>Tech Stack</h4>
+
+                <div class="tags">
+                  <span class="tag">Python</span>
+                  <span class="tag">Pandas</span>
+                  <span class="tag">NumPy</span>
+                  <span class="tag">Scikit-learn</span>
+                  <span class="tag">Jupyter</span>
+                  <span class="tag">Kaggle</span>
+                </div>
               </div>
-            </details>
+
+            </div>
           </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Other Projects -->
+    <section class="section" id="other-projects">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">More academic work</div>
+          <h2>Other Projects</h2>
         </div>
 
         <div class="other-projects">
-          <h3>Other projects</h3>
-          <div class="project-list">
-            <article class="project-row">
-              <h4>Embedded Smart Light Control System</h4>
-              <p>Arduino, C, FreeRTOS, and motion sensors.</p>
-            </article>
-            <article class="project-row">
-              <h4>IoT Smart Home</h4>
-              <p>Smart home and networking simulation using Cisco Packet Tracer.</p>
-            </article>
-            <article class="project-row">
-              <h4>Room Booking Website</h4>
-              <p>Website development using PHP, HTML, CSS, and SQL.</p>
-            </article>
-            <article class="project-row">
-              <h4>Library Management System</h4>
-              <p>Java-based academic project.</p>
-            </article>
-            <article class="project-row">
-              <h4>Qatar GDP and CO₂ Analysis</h4>
-              <p>Python, Pandas, and data visualization.</p>
-            </article>
-            <article class="project-row">
-              <h4>Titanic Dataset Exploration</h4>
-              <p>Python, Pandas, data exploration, and visualization.</p>
-            </article>
-          </div>
+
+          <article class="other-project">
+            <h3>Embedded Smart Light System</h3>
+
+            <p>
+              An embedded system that activates lighting based on motion
+              detection, uses FreeRTOS to organize tasks, and includes
+              manual control.
+            </p>
+
+            <div class="tags">
+              <span class="tag">Arduino</span>
+              <span class="tag">C</span>
+              <span class="tag">FreeRTOS</span>
+              <span class="tag">Motion Sensor</span>
+            </div>
+          </article>
+
+          <article class="other-project">
+            <h3>Room Booking Website</h3>
+
+            <p>
+              A website for viewing room availability and making
+              reservations, with user login, booking management,
+              and administrative room management.
+            </p>
+
+            <div class="tags">
+              <span class="tag">PHP</span>
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">SQL</span>
+            </div>
+          </article>
+
+          <article class="other-project">
+            <h3>Library Management System</h3>
+
+            <p>
+              A Java application for organizing book records, searching
+              the library collection, and managing book borrowing
+              and returns.
+            </p>
+
+            <div class="tags">
+              <span class="tag">Java</span>
+            </div>
+          </article>
+
+          <article class="other-project">
+            <h3>GCC CO₂ Emissions Analysis</h3>
+
+            <p>
+              A data analysis project exploring CO₂ emission patterns
+              across GCC countries, examining trends over time and
+              their relationship with economic indicators.
+            </p>
+
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">Matplotlib</span>
+              <span class="tag">Seaborn</span>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
 
-    <section id="education">
+    <!-- Education -->
+    <section class="section" id="education">
       <div class="container">
+
         <div class="section-heading">
-          <p class="section-label">04 / Education</p>
+          <div class="eyebrow">Academic background</div>
           <h2>Education</h2>
         </div>
 
         <div class="timeline">
+
           <div class="timeline-item">
-            <p class="timeline-date">January 2026</p>
             <h3>Bachelor of Science in Computer Engineering</h3>
-            <p>University of Bahrain</p>
-            <p class="subtext">
-              Graduation project: Cars Care — AI-Powered Automotive Application.
-              Graduation project grade: A.
+
+            <div class="meta">
+              University of Bahrain · Graduated January 2026
+            </div>
+
+            <p>
+              Completed a Computer Engineering degree, including
+              a graduation project awarded an A grade.
             </p>
           </div>
+
         </div>
       </div>
     </section>
 
-    <section id="training">
+    <!-- Training & Certifications -->
+    <section class="section" id="training">
       <div class="container">
+
         <div class="section-heading">
-          <p class="section-label">05 / Professional Development</p>
-          <h2>Training & certifications</h2>
+          <div class="eyebrow">Continuous learning</div>
+          <h2>Training & Certifications</h2>
         </div>
 
-        <div class="timeline">
-          <div class="timeline-item">
-            <p class="timeline-date">November 2026 – January 2027</p>
-            <h3>Data Science Immersive Training</h3>
-            <p>General Assembly · Bahrain</p>
-            <p class="subtext">
-              Hands-on training in data science, machine learning,
-              and practical model development.
-            </p>
-          </div>
+        <div class="cert-grid">
 
-          <div class="timeline-item">
-            <p class="timeline-date">June 2026</p>
+          <article class="cert">
+            <h3>Data Science Full-Time Program</h3>
+            <p>
+              General Assembly with BIBF · November 2026 – January 2027
+            </p>
+          </article>
+
+          <article class="cert">
             <h3>AI & Business Intelligence Training Program</h3>
-            <p class="subtext">
-              AI concepts and algorithms, Power BI, data analytics,
-              and AI-supported decision-making.
+            <p>
+              Completed June 2026 · AI concepts and algorithms,
+              Power BI, data analytics, and AI-supported decision-making.
             </p>
-          </div>
+          </article>
 
-          <div class="timeline-item">
-            <p class="timeline-date">April 2026</p>
+          <article class="cert">
             <h3>IBM Skills Network Data Analyst Professional Certificate</h3>
-            <p class="subtext">
-              Data wrangling, exploratory data analysis, data visualization,
-              and Tableau.
+            <p>
+              Issued April 2026 · Data wrangling, exploratory data analysis,
+              and visualization with Tableau.
             </p>
-          </div>
+          </article>
 
-          <div class="timeline-item">
-            <p class="timeline-date">2025</p>
+          <article class="cert">
             <h3>Prompt Engineering with GPT</h3>
-            <p>Coursera Project Network</p>
-          </div>
+            <p>Coursera Project Network · 2025</p>
+          </article>
 
-          <div class="timeline-item">
-            <p class="timeline-date">2024</p>
-            <h3>AWS Academy Cloud Foundations</h3>
-            <p class="subtext">AWS Academy training.</p>
-          </div>
-
-          <div class="timeline-item">
-            <p class="timeline-date">Huawei Talent Online</p>
-            <h3>Technical Learning & Assessments</h3>
-            <p class="subtext">
-              HCIA-AI V4.0, Cloud, 5G, IoT, and Networks.
+          <article class="cert">
+            <h3>Huawei Talent Online Training</h3>
+            <p>
+              HCIA-AI V4.0, Cloud, 5G, IoT, and Networks ·
+              Final assessments passed.
             </p>
-          </div>
-        </div>
+          </article>
 
-        <div class="academic-note">
-          <h3>Additional academic areas</h3>
-          <p>
-            My Computer Engineering studies also introduced me to several
-            technical areas, including:
-          </p>
-          <ul>
-            <li>Computer architecture, assembly, and processor design.</li>
-            <li>FPGA and VHDL.</li>
-            <li>Cache simulation and digital systems.</li>
-            <li>Electronic circuits, microcontrollers, sensors, and actuators.</li>
-            <li>Computer networking and IoT.</li>
-          </ul>
+          <article class="cert">
+            <h3>AWS Academy Cloud Foundations</h3>
+            <p>2024 · Final assessment passed.</p>
+          </article>
+
         </div>
       </div>
     </section>
 
-    <section class="contact-section" id="contact">
+    <!-- Contact -->
+    <section class="section" id="contact">
       <div class="container">
-        <div class="section-heading">
-          <p class="section-label">06 / Contact</p>
-          <h2>Let's connect</h2>
+
+        <div class="contact-panel">
+
+          <div>
+            <div class="eyebrow">Get in touch</div>
+            <h2>Let's connect.</h2>
+            <p>For professional opportunities and collaboration.</p>
+          </div>
+
+          <a class="contact-email" href="mailto:renadw24@gmail.com">
+            renadw24@gmail.com ↗
+          </a>
+
         </div>
-        <p>
-          Thank you for taking the time to explore my portfolio.
-          I'm always interested in learning, building, and exploring
-          opportunities in technology.
-        </p>
       </div>
     </section>
+
   </main>
 
-  <footer class="footer">
+  <!-- Footer -->
+  <footer>
     <div class="container footer-inner">
-      <a class="brand" href="#home">Ranad.</a>
-      <p>© <span id="year"></span> Ranad Waleed Mohamed. All rights reserved.</p>
+      <span>© <span id="year"></span> Renad Waleed</span>
+      <span>Designed with care.</span>
     </div>
   </footer>
 
@@ -1113,38 +1263,53 @@
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
 
+    // Dark mode toggle
     themeToggle.addEventListener("click", () => {
-      const currentTheme = document.documentElement.getAttribute("data-theme");
-      const newTheme = currentTheme === "dark" ? "light" : "dark";
+      const isDark =
+        document.documentElement.getAttribute("data-theme") === "dark";
 
-      document.documentElement.setAttribute("data-theme", newTheme);
-      themeToggle.textContent = newTheme === "dark" ? "Light" : "Dark";
+      document.documentElement.setAttribute(
+        "data-theme",
+        isDark ? "light" : "dark"
+      );
+
+      themeToggle.textContent = isDark ? "☾" : "☀";
+
       themeToggle.setAttribute(
         "aria-label",
-        newTheme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+        isDark ? "Switch to dark theme" : "Switch to light theme"
       );
     });
 
+    // Mobile navigation
     menuToggle.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", isOpen);
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+
       menuToggle.setAttribute(
         "aria-label",
         isOpen ? "Close navigation" : "Open navigation"
       );
-      menuToggle.textContent = isOpen ? "Close" : "Menu";
+
+      menuToggle.textContent = isOpen ? "×" : "☰";
     });
 
-    document.querySelectorAll(".nav-links a").forEach(link => {
+    // Close mobile navigation after selecting a section
+    navLinks.querySelectorAll("a").forEach(link => {
       link.addEventListener("click", () => {
         navLinks.classList.remove("open");
+
         menuToggle.setAttribute("aria-expanded", "false");
         menuToggle.setAttribute("aria-label", "Open navigation");
-        menuToggle.textContent = "Menu";
+        menuToggle.textContent = "☰";
       });
     });
 
-    document.getElementById("year").textContent = new Date().getFullYear();
+    // Automatic footer year
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
   </script>
+
 </body>
 </html>
